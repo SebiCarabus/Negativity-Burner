@@ -1,0 +1,244 @@
+/* ====== RESET & STRUCTURĂ GENERALĂ ====== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* forțează înălțimea ecranului complet */
+  background: #fff;
+  font-family: sans-serif;
+}
+
+/* ====== NAVBAR ====== */
+.my-nav {
+  color:white;
+  background-color: #f63d18;
+  height: 10vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile-nav{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.my-nav h2{
+  font-weight: lighter;
+  padding: 0px 20px;
+}
+.my-nav-list {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.my-nav-list-item {
+  padding: 20px;
+  margin: 10px;
+  font-size: 20px;
+  text-align: center;
+  color: white;
+}
+.my-nav-list-item a{
+  color: white;
+  text-decoration: none;
+}
+.my-nav-list-item a:hover{
+  color: rgb(209, 207, 207);
+}
+.hamburger{
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap:5px;
+  padding: 0 20px;
+}
+.hamburger span{
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hamburger:hover span:nth-child(1) {
+    background: rgb(209, 207, 207);
+  }
+
+  .hamburger:hover span:nth-child(2) {
+    background: rgb(209, 207, 207);
+  }
+
+  .hamburger:hover span:nth-child(3) {
+    background: rgb(209, 207, 207);
+  }
+/* ====== CONȚINUT PRINCIPAL ====== */
+main {
+  flex: 1; /* ocupă tot spațiul rămas, împinge footer-ul jos */
+}
+
+.description {
+  min-height: 60vh;
+  text-align: center;
+  padding: 0 10vw 50px 10vw;
+}
+
+.description h1 {
+  font-size: 45px;
+}
+
+.description p {
+  font-size: 25px;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  position: relative;
+  background: #f63d18;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+/* ====== ANIMAȚIE FLĂCĂRI ====== */
+footer .flame {
+  position: absolute;
+  top: -75px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: url(https://i.ibb.co/yMBk2Cf/flame.png) repeat-x;
+  background-size: 1000px 100px;
+}
+
+footer .flame#flame1 {
+  z-index: 1000;
+  opacity: 1;
+  animation: animateflame 4s linear infinite;
+}
+
+footer .flame#flame2 {
+  z-index: 999;
+  opacity: 0.5;
+  bottom: 10px;
+  animation: animateflame_02 4s linear infinite;
+}
+
+footer .flame#flame3 {
+  z-index: 1000;
+  opacity: 0.2;
+  animation: animateflame 3s linear infinite;
+}
+
+footer .flame#flame4 {
+  z-index: 999;
+  opacity: 0.7;
+  bottom: 20px;
+  animation: animateflame_02 3s linear infinite;
+}
+
+@keyframes animateflame {
+  0% { background-position: 1000px 0; }
+  100% { background-position: 0 0; }
+}
+
+@keyframes animateflame_02 {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 0; }
+}
+
+
+@media (max-width: 768px) {
+  /* Ascund meniul pe mobil */
+  .mobile-nav{
+    width: 100%;
+  }
+  .my-nav{
+    flex-direction: column;
+    justify-content: start;
+    max-height: 200px;
+  }
+  .my-nav-list {
+    display: none;
+    flex-direction: column;
+    align-items:start;
+    max-width: 0;
+    overflow: hidden;
+    transition: max-width 0.3s ease;
+  }
+
+  /* Când meniul e activ */
+  .my-nav-list.active {
+    display: flex;
+    padding: 0px;
+    max-width: 200px; /* suficient pentru toate linkurile */
+  }
+  .my-nav-list-item.active{
+    padding: 10px 0px;
+  }
+  .my-nav.active{
+    height: 400px;
+    align-items: start;
+  }
+
+  /* Arăt butonul hamburger */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Animația pentru când e activ */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -7px);
+  }
+}
+.express-yourself{
+  min-height: 60vh;
+  padding: 0px 20px 50px 20px;
+}
+.text-holder:focus{
+  border-color: #f63d18;
+  outline: none;
+  box-shadow: 0 0 8px #ed5e41f8;
+}
+.text-holder{
+  font-size: 20px;
+  border-color: #f63d18;
+  border-radius: 5px;
+  resize: none;
+  box-sizing: border-box;
+  min-height: 60vh;
+  width: 100%;
+  margin: 0px;
+  margin: 25px 0px;
+  padding: 20px;
+}
+#my-burn-button{
+  padding: 5px 10px;
+  margin-top: 10px;
+  background-color: white;
+  font-size: larger;
+  color: #f63d18;
+  border: 1px solid #f63d18;
+  border-radius: 30px;
+}
+#my-burn-button:hover{
+  background-color: #f63d18;
+  color: white;
+  border: none;
+  border: 1px solid white;
+  box-shadow: white 2px;
+}
